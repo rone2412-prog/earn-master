@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Master</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5ff;
+  color: #172554;
+}
+header {
+  background: #172554;
+  color: white;
+  padding: 25px 20px;
+  border-radius: 0 0 25px 25px;
+}
+.balance {
+  background: white;
+  color: #172554;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+h1 { margin: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px 10px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #ccd5e5;
+}
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Earn Master</h1>
+  <p>Play • Earn • Rewards</p>
+  <div class="balance">
+    <p>Your Demo Balance</p>
+    <h2 id="points">100 Points</h2>
+  </div>
+</header>
+<div class="grid">
+  <div class="card">📋<h3>Daily Tasks</h3>
+    <button onclick="earn(10)">Complete Task</button>
+  </div>
+  <div class="card">🎮<h3>Play Games</h3>
+    <button onclick="alert('Games coming soon!')">Play</button>
+  </div>
+  <div class="card">📺<h3>Watch Ads</h3>
+    <button onclick="alert('Real ads coming soon!')">Watch</button>
+  </div>
+  <div class="card">👥<h3>Refer Friends</h3>
+    <button onclick="alert('Referral coming soon!')">Invite</button>
+  </div>
+  <div class="card">💰<h3>Withdraw</h3>
+    <button onclick="alert('Payment system coming soon!')">Withdraw</button>
+  </div>
+</div>
+<script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyByc43yTViDY18q80D_1JmY36VlfQ6b8pw",
+  authDomain: "earnmaster-4ec0e.firebaseapp.com",
+  projectId: "earnmaster-4ec0e",
+  storageBucket: "earnmaster-4ec0e.firebasestorage.app",
+  messagingSenderId: "211011740863",
+  appId: "1:211011740863:web:aa6d441cb6bfd48d4e520a",
+  measurementId: "G-41NYBW3MX2"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+async function googleLogin() {
+  const provider = new GoogleAuthProvider();
+
+  try {
+    await signInWithPopup(auth, provider);
+    alert("Google Login Successful!");
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+window.googleLogin = googleLogin;
+let balance = 100;
+function earn(amount) {
+  balance += amount;
+  document.getElementById('points').innerText =
+    balance + ' Points';
+  alert('10 Demo Points added!');
+}
+
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+</script><button onclick="googleLogin()">
+  Sign in with Google
+</button>
+</body>
+</html>
