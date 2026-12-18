@@ -76,6 +76,20 @@ button {
 </div>
 <script>
 function checkGuess() {
+let answer = Math.floor(Math.random() * 5) + 1;
+
+function checkGuess() {
+  let guess = Number(document.getElementById("guess").value);
+
+  if (guess === answer) {
+    document.getElementById("result").innerText = "Correct! You won 10 Demo Points!";
+  } else {
+    document.getElementById("result").innerText = "Wrong! Try again!";
+  }
+}
+</script>
+</button>
+function checkGuess() {
   let answer = Math.floor(Math.random() * 5) + 1;
   let guess = Number(document.getElementById("guess").value);
 
