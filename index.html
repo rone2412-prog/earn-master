@@ -65,7 +65,7 @@ button {
 </button>
   </div>
   <div class="card">🎮<h3>Play Games</h3>
-    <button onclick="alert('Play a game and earn bonus points!')">
+    <button onclick="document.getElementById('game').style.display='block'">
   Play
       <div id="game" style="display:none;">
   <h3>Guess the Number!</h3>
@@ -74,6 +74,18 @@ button {
   <button onclick="checkGuess()">Submit</button>
   <p id="result"></p>
 </div>
+<script>
+function checkGuess() {
+  let answer = Math.floor(Math.random() * 5) + 1;
+  let guess = Number(document.getElementById("guess").value);
+
+  if (guess === answer) {
+    document.getElementById("result").innerText = "Correct! You won!";
+  } else {
+    document.getElementById("result").innerText = "Wrong! Try again!";
+  }
+}
+</script>
 </button>
   </div>
   <div class="card">📺<h3>Watch Ads</h3>
