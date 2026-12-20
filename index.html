@@ -58,29 +58,38 @@ button {
     <h2 id="points">100 Points</h2>
   </div>
 </header>
+  <div id="game" style="display:none;">
+  
 <div class="grid">
-  <div class="card">📋<h3>Daily Tasks</h3>
-    <button onclick="alert('Task completed! 10 Demo Points added.')">
-  Complete Task
-</button>
+  <div class="card">
+    <h3>Daily Tasks</h3>
+    <p>Complete a task and earn demo points.</p>
+    <button onclick="alert('Task completed! 10 Demo Points.')">
+      Complete Task
+    </button>
   </div>
-  <div class="card">🎮<h3>Play Games</h3>
+
+  <div class="card">
+    <h3>Play Games</h3>
     <button onclick="document.getElementById('game').style.display='block'">
-  Play
-      <div id="game" style="display:none;">
-  <h3>Guess the Number!</h3>
-  <p>Guess a number between 1 and 5</p>
-  <input type="number" id="guess" min="1" max="5">
-  <button onclick="checkGuess()">Submit</button>
-  <p id="result"></p>
+      Play
+    </button>
+    <div id="game" style="display:none;">
+      <h3>Guess the Number!</h3>
+      <p>Guess a number between 1 and 5</p>
+      <input type="number" id="guess" min="1" max="5">
+      <button onclick="checkGuess()">Submit</button>
+      <p id="result"></p>
+    </div>
+  </div>
 </div>
+
 <script>
 let answer = Math.floor(Math.random() * 5) + 1;
 let won = false;
 
 function checkGuess() {
   let guess = Number(document.getElementById("guess").value);
-
   if (guess === answer) {
     if (!won) {
       let pointsElement = document.getElementById("points");
@@ -91,24 +100,10 @@ function checkGuess() {
     document.getElementById("result").innerText =
       "Correct! You won 10 Demo Points!";
   } else {
-    document.getElementById("result").innerText =
-      "Wrong! Try again!";
+    document.getElementById("result").innerText = "Wrong! Try again!";
   }
 }
 </script>
-  </div>
-  <div class="card">📺<h3>Watch Ads</h3>
-    <button onclick="alert('Real ads coming soon!')">Watch</button>
-  </div>
-  <div class="card">👥<h3>Refer Friends</h3>
-    <button onclick="alert('Invite your friends and earn referral bonuses!')">
-  Invite
-</button>
-  </div>
-  <div class="card">💰<h3>Withdraw</h3>
-    <button onclick="alert('Payment system coming soon!')">Withdraw</button>
-  </div>
-</div>
 <script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 import {
   getAuth,
