@@ -62,7 +62,7 @@ button {
   <div class="card">
   <h3>Daily Bonus</h3>
   <p>Claim your daily bonus points.</p>
-  <button onclick="alert('Daily Bonus feature coming soon!')">
+  <button onclick="claimDailyBonus()">
     Claim Bonus
   </button>
 </div>
@@ -209,5 +209,18 @@ function earn(amount) {
   <button onclick="alert('Ads feature coming soon!')">
   Watch Ads  
 </button>
+    <script>
+function claimDailyBonus() {
+  let today = new Date().toDateString();
+  let lastClaim = localStorage.getItem("lastBonusClaim");
+
+  if (lastClaim === today) {
+    alert("You have already claimed today's bonus!");
+  } else {
+    localStorage.setItem("lastBonusClaim", today);
+    alert("Congratulations! You claimed 10 Demo Points!");
+  }
+}
+</script>
 </body>
 </html>
