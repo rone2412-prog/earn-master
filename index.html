@@ -217,8 +217,13 @@ function claimDailyBonus() {
   if (lastClaim === today) {
     alert("You have already claimed today's bonus!");
   } else {
+    let pointsElement = document.getElementById("points");
+    let currentPoints = parseInt(pointsElement.innerText) || 0;
+
+    pointsElement.innerText = (currentPoints + 10) + " Points";
+
     localStorage.setItem("lastBonusClaim", today);
-    alert("Congratulations! You claimed 10 Demo Points!");
+    alert("Congratulations! You received 10 Demo Points!");
   }
 }
 </script>
