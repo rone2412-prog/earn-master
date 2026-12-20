@@ -140,7 +140,8 @@ import {
   getFirestore,
   doc,
   getDoc,
-  setDoc
+  setDoc,
+  updateDoc
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyByc43yTViDY18q80D_1JmY36VlfQ6b8pw",
@@ -200,7 +201,45 @@ function earn(amount) {
   alert(amount + ' Demo Points added!');
 }
   window.earn = earn;
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  async function claimDailyBonus() {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please login first!");
+    return;
+  }
+
+  const today = new Date().toDateString();
+  const userRef = doc(db, "users", user.uid);
+
+  try {
+    const userSnap = await getDoc(userRef);
+    if (!userSnap.exists()) return;
+
+    const data = userSnap.data();
+
+    if (data.lastBonusDate === today) {
+      alert("You have already claimed today's bonus!");
+      return;
+    }
+
+    const newPoints = (data.points || 0) + 10;
+
+    await updateDoc(userRef, {
+      points: newPoints,
+      lastBonusDate: today
+    });
+
+    document.getElementById("points").innerText =
+      newPoints + " Points";
+
+    alert("Congratulations! You received 10 Points!");
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+window.claimDailyBonus = claimDailyBonus;/ For Firebase JS SDK v7.20.0 and later, measurementId is optional
 </script><button onclick="googleLogin()">
   Sign in with Google
 </button>
@@ -210,22 +249,7 @@ function earn(amount) {
   Watch Ads  
 </button>
     <script>
-function claimDailyBonus() {
-  let today = new Date().toDateString();
-  let lastClaim = localStorage.getItem("lastBonusClaim2");
-  
-  if (lastClaim === today) {
-    alert("You have already claimed today's bonus!");
-  } else {
-    let pointsElement = document.getElementById("points");
-    let currentPoints = parseInt(pointsElement.innerText) || 0;
 
-    pointsElement.innerText = (currentPoints + 10) + " Points";
-
-    localStorage.setItem("lastBonusClaim2", today);
-    alert("Congratulations! You received 10 Demo Points!");
-  }
-}
 </script>
 </body>
 </html>
