@@ -212,8 +212,8 @@ function earn(amount) {
     <script>
 function claimDailyBonus() {
   let today = new Date().toDateString();
-  let lastClaim = localStorage.getItem("lastBonusClaim");
-
+  let lastClaim = localStorage.getItem("lastBonusClaim2");
+  
   if (lastClaim === today) {
     alert("You have already claimed today's bonus!");
   } else {
@@ -222,7 +222,7 @@ function claimDailyBonus() {
 
     pointsElement.innerText = (currentPoints + 10) + " Points";
 
-    localStorage.setItem("lastBonusClaim", today);
+    localStorage.setItem("lastBonusClaim2", today);
     alert("Congratulations! You received 10 Demo Points!");
   }
 }
