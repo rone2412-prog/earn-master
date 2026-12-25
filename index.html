@@ -142,6 +142,7 @@ import {
   getDoc,
   setDoc,
   updateDoc
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyByc43yTViDY18q80D_1JmY36VlfQ6b8pw",
@@ -209,7 +210,6 @@ function earn(amount) {
     return;
   }
 
-  const today = new Date().toDateString();
   const userRef = doc(db, "users", user.uid);
 
   try {
@@ -218,7 +218,8 @@ function earn(amount) {
 
     const data = userSnap.data();
 
-    if (data.lastBonusDate === today) {
+    if (data.lastBonusAt &&
+        Date.now() - data.lastBonusAt.toMillis() < 86400000) {
       alert("You have already claimed today's bonus!");
       return;
     }
@@ -227,7 +228,7 @@ function earn(amount) {
 
     await updateDoc(userRef, {
       points: newPoints,
-      lastBonusDate: today
+      lastBonusAt: serverTimestamp()
     });
 
     document.getElementById("points").innerText =
@@ -239,7 +240,8 @@ function earn(amount) {
   }
 }
 
-window.claimDailyBonus = claimDailyBonus;/ For Firebase JS SDK v7.20.0 and later, measurementId is optional
+window.claimDailyBonus = claimDailyBonus;
+  
 </script><button onclick="googleLogin()">
   Sign in with Google
 </button>
